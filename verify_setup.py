@@ -30,9 +30,12 @@ def main():
         import numpy as np
         import torch
         from driver_system.runtime import DriverSystem
+        from driver_system.int8 import choose,use_int8
         torch.set_num_threads(4)
         system=DriverSystem(a.bundle,policy_config=lock['policy'])
+        precision=choose('auto','cpu',a.bundle/'int8')
         try:
+            if precision=='int8':use_int8(system,a.bundle/'int8')
             result=system.process(np.zeros((480,640,3),np.uint8),0.0)
             assert not result['alerts']['active']
             assert result['alerts']['unknown']
@@ -44,7 +47,7 @@ def main():
             for prediction in [gaze,*face.values(),result['predictions']['action']]:
                 values=list(prediction['probabilities'].values())
                 assert all(np.isfinite(values)) and abs(sum(values)-1)<1e-4
-            print('PASS: synthetic missing-observation handling and all model forward passes. Not an accuracy test.')
+            print('PASS: synthetic missing-observation handling and all model forward passes ('+precision+' models). Not an accuracy test.')
         finally:system.close()
 
 if __name__=='__main__':main()

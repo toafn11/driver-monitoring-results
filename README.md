@@ -34,7 +34,7 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe verify_setup.py --smoke
 ```
 
-Alternatively, after installing Python 3.12, double-click **SETUP_WINDOWS.cmd**. It performs the steps above and stops on errors. Internet is needed for packages and the approximately 128 MB model archive. Inference is local after setup.
+Alternatively, after installing Python 3.12, double-click **SETUP_WINDOWS.cmd**. It performs the steps above and stops on errors. Internet is needed for packages and the model archives (about 128 MB, plus about 30 MB for INT8). Inference is local after setup.
 
 The downloader checks the archive and every file against the committed SHA256 values before installation. The `--smoke` check loads the models and processes synthetic blank images. It does not open a camera or measure model accuracy.
 
@@ -57,6 +57,16 @@ To demonstrate driver-action recognition, position the camera so that the **uppe
 `--body-visible` is your declaration, not an automatic visibility detector. A tight laptop face view is not sufficient to assess phone use or reaching behavior reliably. The original DMD branches used different camera views; using one webcam for all branches is exploratory.
 
 Use seated, stationary demonstrations. Do not perform distracting actions while driving. The window displays predictions, active alerts, missing observations, and processing time. Footage is neither uploaded nor recorded.
+
+### INT8 models
+
+On CPU the demo uses the INT8 networks when `models/int8` is installed, and the original float32 networks otherwise. The preview shows which one is running. Force a choice with `--precision int8` or `--precision float32`.
+
+- The three files are `gaze_int8.ts`, `drowsiness_int8.ts` and `distraction_int8.ts`, about 11 MB each. They are checked against `config/int8_assets.json` before loading. `scripts/download_models.py` installs them from [release v1.1.0](https://github.com/toafn11/driver-monitoring-results/releases/tag/v1.1.0). If the original models are already installed, run `python scripts/download_models.py --int8-only`.
+- On an Intel Core i5-11400H, processing recorded 1280x720 video rose from 8.7 to 17.1 FPS (face only) and from about 6 to 12 FPS (all three models). This is not webcam FPS.
+- Image-test macro-F1, float32 to INT8: gaze 84.22 to 83.21, eyes 96.95 to 96.91, yawning 84.28 to 84.18, actions 77.96 to 78.16.
+- The research results below, including the temporal evaluation, were measured with float32. Use `--precision float32` to reproduce them.
+- The files were exported with PyTorch 2.14 and checked on 2.15. Older versions and other processors have not been checked.
 
 ### Audible demo and sustained-yawn alert (Windows)
 
@@ -192,7 +202,7 @@ The historical bundle manifest retains its original v1 metadata for identity che
 
 | Symptom | Action |
 |---|---|
-| Missing models | Run `python scripts/download_models.py`; confirm all five assets exist in `models/`. |
+| Missing models | Run `python scripts/download_models.py`; confirm all five assets exist in `models/` and three `.ts` files in `models/int8/`. |
 | Download unavailable | Download the ZIP from [Releases](https://github.com/toafn11/driver-monitoring-results/releases/tag/v1.0.0), then use `python scripts/download_models.py --archive PATH_TO_ZIP`. |
 | Checksum mismatch | Do not bypass verification. Re-download into an empty destination and check the release version. |
 | Camera cannot open | Close competing apps, grant OS camera access, try another index. |

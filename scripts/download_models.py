@@ -30,15 +30,7 @@ def install(archive, destination, metadata):
         (destination/name).write_bytes(data)
     print('Verified and installed',len(payloads),'assets in',destination)
 
-def main():
-    p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--archive',type=Path,help='Install a previously downloaded release ZIP.')
-    p.add_argument('--destination',type=Path,default=ROOT/'models')
-    a=p.parse_args()
-    metadata=json.loads((ROOT/'config/model_assets.json').read_text())
-    if a.archive:
-        install(a.archive,a.destination,metadata)
-        return
+def download(destination,metadata):
     with tempfile.TemporaryDirectory() as tmp:
         target=Path(tmp)/'models.zip'
         print('Downloading',metadata['url'],flush=True)
@@ -48,7 +40,25 @@ def main():
             if percent//10>last[0]:
                 last[0]=percent//10;print(str(percent)+'%',flush=True)
         urllib.request.urlretrieve(metadata['url'],target,reporthook=progress)
-        install(target,a.destination,metadata)
+        install(target,destination,metadata)
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--archive',type=Path,help='Install a previously downloaded release ZIP.')
+    p.add_argument('--destination',type=Path,default=ROOT/'models')
+    p.add_argument('--int8-only',action='store_true',help='Install only the INT8 models, into DESTINATION/int8.')
+    a=p.parse_args()
+    metadata=json.loads((ROOT/'config/model_assets.json').read_text())
+    int8=json.loads((ROOT/'config/int8_assets.json').read_text())['release']
+    if a.int8_only:
+        if a.archive:install(a.archive,a.destination/'int8',int8)
+        else:download(a.destination/'int8',int8)
+        return
+    if a.archive:
+        install(a.archive,a.destination,metadata)
+        return
+    download(a.destination,metadata)
+    download(a.destination/'int8',int8)
 
 if __name__=='__main__':main()
 

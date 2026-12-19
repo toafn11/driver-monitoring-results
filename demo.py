@@ -12,6 +12,7 @@ def parse_args(argv=None):
     source.add_argument('--video',type=Path,help='Local video file.')
     p.add_argument('--bundle',type=Path,default=ROOT/'models')
     p.add_argument('--device',choices=['cpu','cuda'],default='cpu')
+    p.add_argument('--precision',choices=['auto','int8','float32'],default='auto',help='auto: INT8 on CPU when models/int8 is installed. float32: original models behind the published research metrics.')
     p.add_argument('--body-visible',action='store_true',help='Enable action inference only when torso/hands are visible.')
     p.add_argument('--sample-fps',type=float,default=10)
     p.add_argument('--threads',type=int,default=4)
@@ -43,6 +44,7 @@ def overlay(frame,result,body_enabled,processing_ms):
            'Unknown: '+(', '.join(result['alerts']['unknown']) or 'none'),
            'Action branch: '+('ENABLED - body view declared by operator' if body_enabled else 'DISABLED - face-only demo')]
     lines += ['Audio: '+result.get('audio_status','disabled')]
+    if 'model_precision' in result:lines += ['Models: '+result['model_precision']]
     if 'demo_observation' in result:
         state=result['demo_observation']['calibration_status']
         lines += ['Posture: '+state['state']+' | '+str(round(state['progress']*100))+'% | reference #'+str(state['revision']),
@@ -74,9 +76,11 @@ def run(args):
     from driver_system.runtime import DriverSystem
     from driver_system.demo_alerts import YawnDemoAlert,ObservationDemoAlert
     from driver_system.demo_audio import AlertAudio
+    from driver_system.int8 import choose,use_int8
     lock=verify(args.bundle)
     torch.set_num_threads(args.threads)
     if args.device=='cuda' and not torch.cuda.is_available():raise ValueError('CUDA unavailable. Use --device cpu.')
+    precision=choose(args.precision,args.device,args.bundle/'int8');print('Models:',precision,flush=True)
     system=None;cap=None;log=None;samples=0;last=None;next_sample=0.;result=None;ms=0.
     yawn_alert=YawnDemoAlert() if args.yawn_alert else None
     monitor=ObservationDemoAlert() if args.monitor_alerts else None
@@ -87,6 +91,7 @@ def run(args):
     started=time.monotonic()
     try:
         system=DriverSystem(args.bundle,args.device,args.body_visible,policy_config=lock['policy'])
+        if precision=='int8':use_int8(system,args.bundle/'int8')
         cap=cv2.VideoCapture(args.camera if args.camera is not None else str(args.video))
         if not cap.isOpened():raise ValueError('Cannot open input. Check camera permissions/index or video codec.')
         if args.log_dir:
@@ -126,7 +131,7 @@ def run(args):
                         print('POSTURE LOCKED: reference #'+str(monitor.calibration_revision)+'. C to set again; R to clear.',flush=True)
                         last_calibration_revision=monitor.calibration_revision
                 audio.update(result['alerts']['active'])
-                result['audio_status']=audio.status
+                result['audio_status']=audio.status;result['model_precision']=precision
                 ms=(time.perf_counter()-begin)*1000
                 next_sample=t+1/args.sample_fps;samples+=1
                 if log:log.write(json.dumps({**result,'processing_ms':ms})+'\n')
@@ -140,7 +145,7 @@ def run(args):
                 if cv2.getWindowProperty('Driver Monitoring - Experimental Demo',cv2.WND_PROP_VISIBLE)<1:break
             if args.max_samples and samples>=args.max_samples:break
         if not samples:raise RuntimeError('No samples processed.')
-        summary={'samples':samples,'wall_seconds':time.monotonic()-started,'source_type':'camera' if args.camera is not None else 'video',
+        summary={'samples':samples,'model_precision':precision,'wall_seconds':time.monotonic()-started,'source_type':'camera' if args.camera is not None else 'video',
                  'policy_sha256':lock['policy_sha256'],'body_visible_declared':args.body_visible,
                  'demo_yawn_config':yawn_alert.config if yawn_alert else None,
                  'demo_observation_config':monitor.config if monitor else None,
