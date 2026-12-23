@@ -2,9 +2,9 @@
 
 Final research models, a local webcam/video demonstration, verified DMD results, and report-writing materials for project **THS2026-77**.
 
-**Purpose:** let team members clone one small repository, download the frozen model bundle, and demonstrate the system without accessing the private development repository or downloading the training dataset.
+**Purpose:** let team members clone one small repository, download the frozen model bundle, and demonstrate the system without setting up the [development repository](https://github.com/toafn11/driver-monitoring-system) or downloading the training dataset.
 
-**Status:** the research snapshot was evaluated through **8 October 2026**. The visual webcam/video demo was added on **21 October 2026**. Webcam accuracy, end-to-end latency, and simultaneous three-branch performance in a deployment camera view have **not** been validated. This is a research demonstration, not a driving safety product.
+**Status:** the research snapshot was evaluated through **8 October 2026**. Architecture comparison and model compression results were added in **December 2026** ([update, Vietnamese](docs/UPDATE_20261223_VI.md)). The visual webcam/video demo was added on **21 October 2026**. Webcam accuracy, end-to-end latency, and simultaneous three-branch performance in a deployment camera view have **not** been validated. This is a research demonstration, not a driving safety product.
 
 ## What the system does
 
@@ -176,11 +176,12 @@ The main remaining weakness is not only recall: some alerts are late, and gaze h
 
 - [Shared report drafting Google Doc](https://docs.google.com/document/d/1tW-ffErO15po9oFcCIh8oE8n61blfpx9Y3yu3EEIfos/edit?usp=sharing). Access is controlled by the document owner; repository publication does not change Google Docs permissions.
 - [Detailed project breakdown and research journey (Vietnamese)](docs/PROJECT_BREAKDOWN_AND_REPORT_GUIDE_VI.md).
-- [Current full report (Vietnamese)](docs/FINAL_REPORT_VI.md) and [plain text](docs/FINAL_REPORT_VI.txt).
+- [Results update, 23 December 2026 (Vietnamese)](docs/UPDATE_20261223_VI.md): architecture comparison, INT8, pruning, false-alert rates.
+- [Report snapshot of 8 October 2026 (Vietnamese)](docs/FINAL_REPORT_VI.md) and [plain text](docs/FINAL_REPORT_VI.txt). This is not the final submitted report.
 - [Evidence map](docs/EVIDENCE_MAP.md).
 - [Team demo checklist](docs/TEAM_DEMO_CHECKLIST.md).
 
-The current report is a research draft based on the 8 October snapshot. Its statements that the final webcam experiment is unfinished remain valid: adding a demo application is not a completed webcam evaluation.
+The report in this repository is a research draft based on the 8 October snapshot. Its statements that the final webcam experiment is unfinished remain valid: adding a demo application is not a completed webcam evaluation.
 
 ## Repository layout
 

@@ -1,6 +1,6 @@
 # Evidence map
 
-The Vietnamese report preserves the 8 October research snapshot. Some paths in that historical text refer to the private development layout. Use the mapping below in this public results repository.
+The Vietnamese report preserves the 8 October research snapshot. Some paths in that historical text refer to the layout of the [development repository](https://github.com/toafn11/driver-monitoring-system). Use the mapping below in this public results repository.
 
 | Claim/material | File here |
 |---|---|
@@ -10,6 +10,8 @@ The Vietnamese report preserves the 8 October research snapshot. Some paths in t
 | Stable-eye/yawn image test | `reports/drowsiness_v3_test_verified.json` |
 | Action validation | `reports/distraction11_verified_results.json` |
 | Action image test; historical four-eye-class development | `reports/results_6_7_verified.json` (distinct sections/tasks) |
+| Architecture comparison (December 2026) | `reports/architecture_comparison.csv` |
+| INT8, pruning, speed (December 2026) | `docs/UPDATE_20261223_VI.md`; raw data in `reports/compression_20261219/` of the development repository |
 | Dataset counts | `reports/drowsiness_face_ready.json`, `reports/distraction11_ready.json`, `reports/gaze_v3_dataset_verification.json` |
 | Final checkpoint/policy identities | `config/final_lock.json` |
 | Verified 21-video metrics | `reports/temporal_final_verified.json` |

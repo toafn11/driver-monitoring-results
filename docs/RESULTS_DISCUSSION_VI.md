@@ -58,4 +58,4 @@ Giữ nguyên bản đã đánh giá làm mốc báo cáo; không chỉnh ngư�
 - reports/final_analysis_20261008/negative_and_unknown_alerts.csv: cảnh báo trên đoạn âm/chưa rõ nhãn.
 - reports/final_analysis_20261008/summary.csv: bảng số liệu tái sử dụng.
 
-Thuyết minh: kiến trúc module phù hợp định hướng nhiều dấu hiệu. Phần NTHU, dữ liệu người Việt, tối ưu quantization/pruning và kiểm thử thực tế cần báo cáo đúng mức hoàn thành; kết quả DMD hiện tại không tự thay thế các nội dung chưa thực hiện đó.
+Thuyết minh: kiến trúc module phù hợp định hướng nhiều dấu hiệu. Phần quantization/pruning đã được bổ sung tháng 12/2026, xem [UPDATE_20261223_VI.md](UPDATE_20261223_VI.md). Phần NTHU, dữ liệu người Việt và kiểm thử thực tế cần báo cáo đúng mức hoàn thành; kết quả DMD hiện tại không tự thay thế các nội dung chưa thực hiện đó.

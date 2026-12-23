@@ -1,6 +1,6 @@
 # Frozen research model card
 
-Research snapshot: 2026-10-08. Demo packaging: 2026-10-21.
+Research snapshot: 2026-10-08. Demo packaging: 2026-10-21. Compression and architecture results added: 2026-12-23.
 
 ## Intended use
 
@@ -22,7 +22,7 @@ The policy identity is recorded in [the final lock](config/final_lock.json). Its
 
 DMD RGB data prepared separately by task. Train IDs: 1, 6, 9, 10, 14, 28, 33, 37 (28 absent in the available drowsiness part). Validation: 5, 13, 29. Test: 7, 23, 36. Image datasets contain 2,435 gaze, 29,583 eye/yawn, and 23,558 action samples. Stable-eye evaluation masks opening/closing labels, retaining valid yawn supervision. Action excludes change_gear and standstill_or_waiting; they are not recoded as safe.
 
-ImageNet-initialized backbones; AdamW; three seeds; selection on validation macro-F1 (mean over heads for eyes/yawn). No test-threshold tuning is claimed. The release is a results/inference package, not the complete training environment or dataset. Full retraining requires the private development workflow and authorized source data.
+ImageNet-initialized backbones; AdamW; three seeds; selection on validation macro-F1 (mean over heads for eyes/yawn). No test-threshold tuning is claimed. The release is a results/inference package, not the complete training environment or dataset. The training code is in the public [driver-monitoring-system](https://github.com/toafn11/driver-monitoring-system) repository; full retraining also requires authorized source data.
 
 ## Inputs and missing information
 
@@ -36,5 +36,5 @@ Gaze-away: 1-P(front), threshold 0.9, 0.8-second window, time-weighted positive 
 
 See [verified temporal metrics](reports/temporal_final_verified.json) and [summary table](reports/summary.csv). Event recalls are 10/10 gaze, 21/22 eye closure, 91/98 actions. False starts: 1, 7, 2; negative occupancy: 4.19%, 0.83%, 0.33%. Unknown-region starts: 25, 36, 5. Maximum action delay is 38.98 seconds after the reference onset. At least one overlapping sample counts as a hit; matching is not one-to-one.
 
-Only three test subjects, correlated frames, unequal per-person contribution, sparse gaze negatives, repeated development on validation, and previous image-test exposure limit generalization claims. DMD camera views differ from a laptop webcam. No independent Vietnamese cohort, completed NTHU benchmark, quantization/pruning study, or validated full-system webcam FPS is included. Keep model quality, temporal-policy quality, and demo usability separate in the report.
+Only three test subjects, correlated frames, unequal per-person contribution, sparse gaze negatives, repeated development on validation, and previous image-test exposure limit generalization claims. DMD camera views differ from a laptop webcam. No independent Vietnamese cohort, completed NTHU benchmark, or validated full-system webcam FPS is included. INT8 quantization, pruning, and a three-architecture comparison on the action branch were added in December 2026 ([summary, Vietnamese](docs/UPDATE_20261223_VI.md)). The event metrics above were measured with the float32 models; the INT8 models have not been evaluated on the 21 test videos. Keep model quality, temporal-policy quality, and demo usability separate in the report.
 

@@ -2,6 +2,8 @@
 
 XÂY DỰNG HỆ THỐNG AI NHẬN DIỆN TRẠNG THÁI BUỒN NGỦ HOẶC MẤT TẬP TRUNG CỦA TÀI XẾ
 
+BẢN LƯU THEO MỐC 08/10/2026, KHÔNG PHẢI BÁO CÁO NỘP CUỐI. Phần so sánh kiến trúc, nén mô hình và cách đọc cảnh báo sai đã được cập nhật tại docs/UPDATE_20261223_VI.md.
+
 Mã số đề tài: THS2026-77.
 
 Đơn vị: Trường Công nghệ thông tin và Truyền thông, Đại học Cần Thơ.

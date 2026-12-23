@@ -2,6 +2,8 @@
 
 ## XÂY DỰNG HỆ THỐNG AI NHẬN DIỆN TRẠNG THÁI BUỒN NGỦ HOẶC MẤT TẬP TRUNG CỦA TÀI XẾ
 
+> **Bản lưu theo mốc 08/10/2026, không phải báo cáo nộp cuối.** Phần so sánh kiến trúc, nén mô hình và cách đọc cảnh báo sai đã được cập nhật tại [UPDATE_20261223_VI.md](UPDATE_20261223_VI.md).
+
 Mã số đề tài: THS2026-77.
 
 Đơn vị: Trường Công nghệ thông tin và Truyền thông, Đại học Cần Thơ.
@@ -428,8 +430,8 @@ Bảng 4.1. Đối chiếu nội dung đăng ký và kết quả hiện tại.
 | Đánh giá phân loại và sự kiện | Đã có trên nhóm test DMD hiện tại |
 | Thu thập, tinh chỉnh và đánh giá dữ liệu người Việt | Chưa hoàn thành |
 | Huấn luyện hoặc đánh giá bổ sung trên NTHU | Chưa có kết quả kiểm chứng |
-| So sánh đầy đủ các kiến trúc nêu trong thuyết minh | Chưa hoàn thành |
-| Quantization, pruning và thử thiết bị cấu hình thấp | Chưa hoàn thành |
+| So sánh đầy đủ các kiến trúc nêu trong thuyết minh | Chưa hoàn thành tại 08/10; đã bổ sung cho nhánh hành vi 19/12/2026 |
+| Quantization, pruning và thử thiết bị cấu hình thấp | Chưa hoàn thành tại 08/10; quantization và pruning đã bổ sung 19/12/2026, chưa chạy trên thiết bị nhúng |
 | Kiểm thử webcam, âm thanh và FPS toàn hệ thống cuối | Chưa có kết quả xác nhận |
 | Video demo, sản phẩm truyền thông và chuyển giao | Chưa có minh chứng hoàn thành trong hồ sơ đang tổng hợp |
 

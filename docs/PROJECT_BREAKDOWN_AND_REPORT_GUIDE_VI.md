@@ -4,7 +4,7 @@ Tài liệu bàn giao cho nhóm, cập nhật gói demo ngày 21/10/2026. Số l
 
 ## 1. Mục đích và cách sử dụng repo
 
-Repo kết quả dành cho hai công việc: chạy demo để các thành viên hiểu hệ thống và sử dụng bằng chứng đã kiểm chứng để viết báo cáo. Repo phát triển vẫn private; repo này không chứa toàn bộ lịch sử thử nghiệm, dữ liệu huấn luyện hay các đường dẫn tải dữ liệu riêng.
+Repo kết quả dành cho hai công việc: chạy demo để các thành viên hiểu hệ thống và sử dụng bằng chứng đã kiểm chứng để viết báo cáo. Mã huấn luyện nằm ở repo công khai [driver-monitoring-system](https://github.com/toafn11/driver-monitoring-system); repo này không chứa toàn bộ lịch sử thử nghiệm, dữ liệu huấn luyện hay các đường dẫn tải dữ liệu riêng.
 
 Tài liệu viết chung: [Google Docs báo cáo tổng kết](https://docs.google.com/document/d/1tW-ffErO15po9oFcCIh8oE8n61blfpx9Y3yu3EEIfos/edit?usp=sharing). Quyền đọc, sửa do chủ tài liệu quản lý riêng. Mã nguồn hoặc trọng số không được sửa chỉ để khớp với một kết luận mong muốn trong báo cáo.
 
@@ -20,7 +20,8 @@ Có thể tổng kết phần xây dựng dữ liệu, huấn luyện mô hình,
 | Ứng dụng demo webcam/video | Đã bổ sung mã demo | Ghi rõ mới kiểm tra phần mềm, chưa có đánh giá webcam thực tế |
 | Demo trên máy thành viên | Chờ từng thành viên thực hiện | Lưu môi trường, điều kiện và kết quả chạy |
 | Bộ dữ liệu người Việt, NTHU | Chưa có kết quả hoàn thành được kiểm chứng | Không viết như thực nghiệm đã làm |
-| Quantization/pruning, FPS toàn hệ thống | Chưa hoàn thành | Đưa vào hạn chế và hướng phát triển |
+| Quantization/pruning, so sánh kiến trúc, FPS xử lý video | Đã bổ sung 19/12/2026 | Dùng số liệu ở [UPDATE_20261223_VI.md](UPDATE_20261223_VI.md) |
+| FPS với webcam | Chưa hoàn thành | Đưa vào hạn chế và hướng phát triển |
 
 ## 3. Quá trình phát triển và các quyết định chính
 
